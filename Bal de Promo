@@ -1,0 +1,42 @@
+// ... (Keep your imports and starPositions)
+
+export default function App() {
+  // ... (Keep your states)
+
+  function handleSubmit(e) {
+    // We add 'e' to handle the standard form submission
+    const e_validation = validate();
+    if (Object.keys(e_validation).length) { setErrors(e_validation); return; }
+    
+    setLoading(true);
+
+    // This piece of code sends the data to Netlify's servers
+    const formData = new FormData();
+    formData.append("form-name", "song-requests");
+    formData.append("titre", form.titre);
+    formData.append("artiste", form.artiste);
+    formData.append("genre", form.genre);
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(formData).toString(),
+    })
+      .then(() => {
+        setLoading(false);
+        setView("success");
+      })
+      .catch((error) => alert(error));
+  }
+
+  // In your JSX, ensure the button is inside a <form> 
+  // and has name attributes on inputs.
+  return (
+    <form name="song-requests" data-netlify="true" hidden>
+      <input type="text" name="titre" />
+      <input type="text" name="artiste" />
+      <input type="text" name="genre" />
+    </form>
+    // ... rest of your UI
+  );
+}
